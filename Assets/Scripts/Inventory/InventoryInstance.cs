@@ -1,5 +1,7 @@
-﻿using System.Collections.Generic;
+﻿using System;
+using System.Collections.Generic;
 using Item.Instance;
+using UnityEngine.UIElements;
 
 namespace Inventory
 {
@@ -7,7 +9,7 @@ namespace Inventory
     {
         // インベントリ本体
         private Item.Instance.ItemInstance[] _inventory;
-        public IReadOnlyList<ItemInstance> InventoryAllay => _inventory;
+        public IReadOnlyList<ItemInstance> InventoryArray => _inventory;
         
         // コンストラクタ
         public InventoryInstance(int size)
@@ -22,6 +24,11 @@ namespace Inventory
         /// <param name="index">場所</param>
         public void SetItem(ItemInstance item, int index)
         {
+            if (item.StackCount > item.Definition.MaxStackSize)
+            {
+                throw new OverflowException("インスタンスのスタックサイズが不正です");
+                return;
+            }
             _inventory[index] = item;
         }
     }

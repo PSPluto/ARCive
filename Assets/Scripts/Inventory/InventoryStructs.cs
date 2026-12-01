@@ -7,7 +7,7 @@ namespace Inventory
     /// </summary>
     public struct ChangeInventoryData
     {
-        public ItemInstance[] targetInventory;
+        public InventoryInstance targetInventory;
         public int targetIndex;
         public ItemInstance afterItemInstance;
 
@@ -17,7 +17,7 @@ namespace Inventory
         /// <param name="inventory">対象のインベントリ</param>
         /// <param name="index">対象のIndex</param>
         /// <param name="itemInstance">このアイテムで置き換える</param>
-        public ChangeInventoryData(ItemInstance[] inventory, int index, ItemInstance itemInstance)
+        public ChangeInventoryData(InventoryInstance inventory, int index, ItemInstance itemInstance)
         {
             targetInventory = inventory;
             targetIndex = index;
@@ -26,11 +26,11 @@ namespace Inventory
     }
     public struct ChangeItemStackData
     {
-        public ItemInstance[] targetInventory;
+        public InventoryInstance targetInventory;
         public int targetIndex;
         public int afterStackSize;
 
-        public ChangeItemStackData(ItemInstance[] inventory, int index, int stackSize)
+        public ChangeItemStackData(InventoryInstance inventory, int index, int stackSize)
         {
             targetInventory = inventory;
             targetIndex = index;

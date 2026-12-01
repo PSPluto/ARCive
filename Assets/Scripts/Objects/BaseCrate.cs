@@ -36,7 +36,7 @@ public class BaseCrate : MonoBehaviour , IInteraction , IPlayerStateChangeReques
     [ContextMenu("箱の中身を確認")]
     public void CheckInInventory()
     {
-        foreach (var slot in Inventory.InventoryAllay)
+        foreach (var slot in Inventory.InventoryArray)
         {
             if (slot == null)
             {

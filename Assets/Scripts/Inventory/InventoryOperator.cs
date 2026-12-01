@@ -12,11 +12,11 @@ namespace Inventory
         /// <summary>
         /// アイテムをまとめる。余った分は元の場所に戻す
         /// </summary>
-        public void StackItems( ItemInstance[] fromInventory, int fromIndex,  ItemInstance[] toInventory, int toIndex)
+        public void StackItems( InventoryInstance fromInventory, int fromIndex,  InventoryInstance toInventory, int toIndex)
         {
             // キャッシュ
-            var fromInstance = fromInventory[fromIndex];
-            var toInstance = toInventory[toIndex];
+            var fromInstance = fromInventory.InventoryArray[fromIndex];
+            var toInstance = toInventory.InventoryArray[toIndex];
 
             // 計算
             var fromStack = fromInstance.StackCount;
@@ -47,10 +47,10 @@ namespace Inventory
         /// <summary>
         /// アイテムを何もせず入れ替える
         /// </summary>
-        public void SwapItems(ItemInstance[] fromInventory, int fromIndex, ItemInstance[] toInventory, int toIndex)
+        public void SwapItems(InventoryInstance fromInventory, int fromIndex, InventoryInstance toInventory, int toIndex)
         {
-            _inventoryChangeList.Add(new ChangeInventoryData(fromInventory, fromIndex, toInventory[toIndex]));
-            _inventoryChangeList.Add(new ChangeInventoryData(toInventory, toIndex, fromInventory[fromIndex]));
+            _inventoryChangeList.Add(new ChangeInventoryData(fromInventory, fromIndex, toInventory.InventoryArray[toIndex]));
+            _inventoryChangeList.Add(new ChangeInventoryData(toInventory, toIndex, fromInventory.InventoryArray[fromIndex]));
         }
         
         public bool Commit()
@@ -58,11 +58,11 @@ namespace Inventory
             //TODO:変更を確定する。
             foreach (var item in _itemStackChangeList)
             {
-                item.targetInventory[item.targetIndex].ChangeStackCount(item.afterStackSize);
+                item.targetInventory.InventoryArray[item.targetIndex].ChangeStackCount(item.afterStackSize);
             }
             foreach (var changeData in _inventoryChangeList)
             {
-                changeData.targetInventory[changeData.targetIndex] = changeData.afterItemInstance;
+                changeData.targetInventory.SetItem(changeData.afterItemInstance,changeData.targetIndex); 
             }
             
             _itemStackChangeList.Clear();

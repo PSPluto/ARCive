@@ -12,8 +12,8 @@ namespace Inventory
         private readonly InventoryOperator _inventoryOperator =  new InventoryOperator();
         
         // TODO:最終的にはこれをUIに持ってもらう。今はUIがないのでここにおいておく
-        public ItemInstance[] PlayerInventory { get; private set; }
-        public ItemInstance[] OpenedInventory { get; private set; }
+        public InventoryInstance PlayerInventory { get; private set; }
+        public InventoryInstance OpenedInventory { get; private set; }
 
         // 仮でシングルトン化
         public static InventoryManager Instance;
@@ -34,7 +34,7 @@ namespace Inventory
         /// <param name="toInventory"></param>
         /// <param name="toIndex"></param>
         /// <returns></returns>
-        public void MoveItems( in ItemInstance[] fromInventory, int fromIndex, in ItemInstance[] toInventory, int toIndex)
+        public void MoveItems( in InventoryInstance fromInventory, int fromIndex, in InventoryInstance toInventory, int toIndex)
         {
             // バリデーションチェック
             if (!CheckValidation(fromInventory, fromIndex, toInventory, toIndex)) { return; }
@@ -48,29 +48,29 @@ namespace Inventory
             _inventoryOperator.Commit();
         }
 
-        private bool CheckValidation(ItemInstance[] fromInventory, int fromIndex, ItemInstance[] toInventory, int toIndex)
+        private bool CheckValidation(InventoryInstance fromInventory, int fromIndex, InventoryInstance toInventory, int toIndex)
         {
             if (fromInventory == null) throw new ArgumentNullException(nameof(fromInventory));
             if (toInventory == null) throw new ArgumentNullException(nameof(toInventory));
-            if ((!IsInRange(fromIndex, 0, fromInventory.Length-1) || !IsInRange(toIndex, 0, toInventory.Length-1)))
+            if ((!IsInRange(fromIndex, 0, fromInventory.InventoryArray.Count-1) || !IsInRange(toIndex, 0, toInventory.InventoryArray.Count-1)))
             {
                 throw new IndexOutOfRangeException("指定インデックスがインベントリ範囲外です");
             }
-            if (fromInventory[fromIndex] == null)
+            if (fromInventory.InventoryArray[fromIndex] == null)
             {
                 throw new ArgumentException("指定インデックスの値が不正です");
             }
             return true;
         }
 
-        private Action DetermineOperation( ItemInstance[] fromInventory, int fromIndex,  ItemInstance[] toInventory, int toIndex)
+        private Action DetermineOperation( InventoryInstance fromInventory, int fromIndex,  InventoryInstance toInventory, int toIndex)
         {
-            if (toInventory[toIndex] == null || fromInventory[fromIndex].ID != toInventory[toIndex].ID)
+            if (toInventory.InventoryArray[toIndex] == null || fromInventory.InventoryArray[fromIndex].ID != toInventory.InventoryArray[toIndex].ID)
             {
                 // IDが違った場合(交換処理)
                 return () => _inventoryOperator.SwapItems(fromInventory, fromIndex, toInventory, toIndex);
             }
-            else if (toInventory[toIndex].StackCount < toInventory[toIndex].Definition.MaxStackSize)
+            else if (toInventory.InventoryArray[toIndex].StackCount < toInventory.InventoryArray[toIndex].Definition.MaxStackSize)
             {
                 // ID同じ、かつ行先のスタック数に余裕があった場合(スタック処理)
                 return () => _inventoryOperator.StackItems(fromInventory, fromIndex, toInventory, toIndex);
@@ -80,11 +80,11 @@ namespace Inventory
         }
         
         // インベントリの配列をSetする用メソッドたち
-        public void SetPlayerInventory(ItemInstance[] playerInventory)
+        public void SetPlayerInventory(InventoryInstance playerInventory)
         {
             PlayerInventory = playerInventory;
         }
-        public void SetOpenedInventory(ItemInstance[] openedInventory)
+        public void SetOpenedInventory(InventoryInstance openedInventory)
         {
             OpenedInventory = openedInventory;
         }
