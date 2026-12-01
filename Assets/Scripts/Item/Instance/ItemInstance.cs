@@ -31,6 +31,7 @@ namespace Item.Instance
             return new ItemInstance(Definition, StackCount);
         }
         
+        // TODO: インベントリ側に寄せる
         /// <summary>
         /// スタック数をセットします
         /// </summary>
