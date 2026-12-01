@@ -34,7 +34,7 @@ namespace Inventory
                 _inventory[index] = null;
                 return;
             }
-            if (item.StackCount > item.Definition.MaxStackSize)
+            if (item.StackCount <= item.Definition.MaxStackSize)
             {
                 _inventory[index] = item;
                 return;
