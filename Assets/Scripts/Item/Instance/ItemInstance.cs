@@ -1,5 +1,4 @@
 using System;
-using System.Collections;
 using Item.Database;
 using UnityEngine;
 
@@ -38,7 +37,7 @@ namespace Item.Instance
         /// </summary>
         public void ChangeStackCount(int value)
         {
-            StackCount =  Mathf.Clamp(StackCount,1,Definition.MaxStackSize);
+            StackCount =  Mathf.Clamp(value,1,Definition.MaxStackSize);
         }
     }
 }

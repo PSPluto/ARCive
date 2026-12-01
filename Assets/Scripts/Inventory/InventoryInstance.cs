@@ -24,12 +24,17 @@ namespace Inventory
         /// <param name="index">場所</param>
         public void SetItem(ItemInstance item, int index)
         {
+            if (!(0 <= index && index < _inventory.Length))
+            {
+                Debug.LogWarning("指定のインデックスが範囲外");
+                return;
+            }
             if (item == null)
             {
                 _inventory[index] = null;
                 return;
             }
-            if (item.StackCount <= item.Definition.MaxStackSize)
+            if (item.StackCount > item.Definition.MaxStackSize)
             {
                 _inventory[index] = item;
                 return;
