@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using Item.Instance;
+using UnityEngine;
 
 namespace Inventory
 {
@@ -23,9 +24,9 @@ namespace Inventory
         /// <param name="index">場所</param>
         public void SetItem(ItemInstance item, int index)
         {
-            if (_inventory[index] == null)
+            if (item == null)
             {
-                _inventory[index] = item;
+                _inventory[index] = null;
                 return;
             }
             if (item.StackCount <= item.Definition.MaxStackSize)
@@ -35,6 +36,7 @@ namespace Inventory
             }
             else
             {
+                Debug.LogWarning("インスタンスのスタックサイズが不正です");
                 // commitでの整合性を保つために、値が不正でも何もしないだけにする。
                 // throw new OverflowException("インスタンスのスタックサイズが不正です");
             }
