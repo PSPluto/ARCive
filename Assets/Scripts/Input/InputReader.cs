@@ -1,6 +1,9 @@
 using System;
 using UnityEngine;
 
+/// <summary>
+/// 入力自体
+/// </summary>
 public class InputReader : MonoBehaviour
 {
     private GameInputActions _input;

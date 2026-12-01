@@ -8,7 +8,7 @@ using UnityEngine;
 public class BaseCrate : MonoBehaviour , IInteraction , IPlayerStateChangeRequester , IInventoryUIProvider
 { 
     public StateChangeRelay stateChangeRelay { get; private set; }
-    public Item.Instance.ItemInstance[] crateInventory = new Item.Instance.ItemInstance[4];
+    public InventoryInstance Inventory　{get; private set;}
     [SerializeField] private LootSettings lootSettings;
     [SerializeField] private bool useLootValueBiasOverride;
     [SerializeField, Range(-1f,1f)] private float lootValueBiasOverride;
@@ -22,12 +22,12 @@ public class BaseCrate : MonoBehaviour , IInteraction , IPlayerStateChangeReques
         Debug.Log("コンテナがインタラクトされた");
         // State変更の要求
         RequestStateChange(requestState);
-        
+        Inventory = new InventoryInstance(lootSettings.inventorySize);
         //アイテムを生成
-        for(int i = 0; i < crateInventory.Length; i++)
+        for(int i = 0; i < lootSettings.inventorySize; i++)
         {
             // null合体演算子：?? 左辺がnullの場合は右辺の値を使うやつ(追記:使うのやめた。)
-            crateInventory[i] = Item.Factory.ItemFactory.CreateItemInstance(lootSettings.lootTable,useLootValueBiasOverride? lootValueBiasOverride :lootSettings.lootDefaultBias);
+            Inventory.SetItem(Item.Factory.ItemFactory.CreateItemInstance(lootSettings.lootTable,useLootValueBiasOverride? lootValueBiasOverride :lootSettings.lootDefaultBias),i);
         }
         
 
@@ -36,7 +36,7 @@ public class BaseCrate : MonoBehaviour , IInteraction , IPlayerStateChangeReques
     [ContextMenu("箱の中身を確認")]
     public void CheckInInventory()
     {
-        foreach (var slot in crateInventory)
+        foreach (var slot in Inventory.InventoryAllay)
         {
             if (slot == null)
             {
@@ -59,16 +59,5 @@ public class BaseCrate : MonoBehaviour , IInteraction , IPlayerStateChangeReques
     public void SetStateChangeRelay(StateChangeRelay newStateChangeRelay)
     {
         stateChangeRelay =  newStateChangeRelay;
-    }
-
-    public ItemInstance[] GetAllInventoryItems()
-    {
-        return crateInventory;
-    }
-
-    public bool SetItem(ItemInstance item, int index)
-    {
-        crateInventory[index] = item;
-        return true;
     }
 }
