@@ -1,0 +1,20 @@
+{
+  "material": "body",
+  "generator": "Blender 5.2.5 LTS / Mat-Baker",
+  "resolution": 2048,
+  "format": "PNG",
+  "bit_depth": 8,
+  "normal_convention": "OpenGL",
+  "maps": {
+    "basecolor": "body_Albedo.png",
+    "normal": "body_Normal.png",
+    "height": "body_Height.png",
+    "ao": "body_AO.png"
+  },
+  "packed": {
+    "type": "Unity Metallic-Smoothness",
+    "file": "body_MetallicSmoothness.png",
+    "channels": "R:Metal  G:Metal  B:Metal  A:Smooth"
+  },
+  "ior": 1.5
+}
