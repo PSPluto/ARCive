@@ -1,4 +1,5 @@
-﻿using UI.Menu.InventoryUI;
+﻿using System;
+using UI.Menu.InventoryUI;
 using UI.Menu.Map;
 using UI.Menu.Settings;
 
@@ -11,26 +12,23 @@ namespace UI.Menu
         public MapUIManager mapUI  = new MapUIManager();
         public SettingsUIManager settingsUI = new SettingsUIManager();
         
-        // == 変数
-        private MenuID currentMenu = MenuID.Closed;
+        private BaseUIManager currentUI;
         
         public void DisplayUI(MenuID menuID)
         {
-            if (currentMenu != MenuID.Closed)
-            {
-                ChangeUI();
-            }
-            switch ((int)menuID)
-            {
-                case 1:
-                    break;
-            }
-            
+            ChangeUI(MenuIDtoInstance(menuID));
         }
 
-        private void ChangeUI()
+        private void ChangeUI(BaseUIManager UIRef)
         {
-            
+            if (ReferenceEquals(currentUI, UIRef))
+            {
+                return;
+            }
+
+            currentUI?.Close();
+            UIRef?.Open();
+            currentUI = UIRef;
         }
 
         private BaseUIManager MenuIDtoInstance(MenuID menuID)
@@ -41,7 +39,7 @@ namespace UI.Menu
                 MenuID.InventoryUI => inventoryUI,
                 MenuID.MapUI => mapUI,
                 MenuID.SettingsUI => settingsUI,
-                _ => null,
+                _ => throw new ArgumentOutOfRangeException(nameof(menuID), menuID, "Unknown menu ID."),
             };
         }
     }
